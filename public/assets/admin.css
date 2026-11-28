@@ -1,0 +1,76 @@
+/*ADMIN PAGES*/
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.stats b {
+    font-size: 24px;
+    display: block;
+}
+
+.b-Pending,
+.b-Low {
+    background: #fde8c8;
+}
+
+.b-Paid,
+.b-Completed {
+    background: #cdeed6;
+}
+
+.b-Preparing {
+    background: #d6e4fb;
+}
+
+.b-Out,
+.b-Cancelled {
+    background: #f8cfcf;
+}
+
+/* ===== REPORTS ===== */
+/* ===== CHART LAYOUT ===== */
+.chart {
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 14px;
+    height: 200px;
+    margin-top: 12px;
+}
+
+.col {
+    flex: 1;
+    max-width: 90px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    font-size: 12px;
+}
+
+.col .fill {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+}
+
+.col .fill i {
+    display: block;
+    width: 100%;
+    background: #8a909c;
+    border-radius: 4px 4px 0 0;
+}
+
+/*REPORT TOTALS*/
+.subtotal td,
+.subtotal th {
+    background: #f3f4f8;
+    font-weight: bold;
+}
+
+.grand th {
+    background: #1f2630;
+    color: #fff;
+}

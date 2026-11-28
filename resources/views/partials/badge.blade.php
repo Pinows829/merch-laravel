@@ -1,0 +1,1 @@
+    <span class="badge b-{{ preg_replace('/\W/', '', $s) }}">{{ $s }}</span>
