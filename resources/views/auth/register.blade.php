@@ -22,7 +22,7 @@
   <select name="college_id" required>
     <option value="">Select your college</option>
     @foreach ($colleges as $c)
-      <option value="{{ $c->id }}" @selected(old('college_id') == $c->id)>{{ $c->code }}</option>
+      <option value="{{ $c->id }}" @selected(old('college_id') == $c->id)>{{ $c->code }} — {{ $c->name }}</option>
     @endforeach
   </select>
 

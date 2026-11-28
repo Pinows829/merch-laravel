@@ -1,76 +1,72 @@
-/*ADMIN PAGES*/
 .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 10px;
-    margin: 12px 0;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin: 8px 0 28px;
+}
+
+.stats .card {
+    display: flex;
+    min-height: 112px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    color: #687180;
+    font-size: 13px;
+    font-weight: 550;
 }
 
 .stats b {
-    font-size: 24px;
     display: block;
+    color: #1f2630;
+    font-size: clamp(24px, 3vw, 30px);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
 }
 
-.b-Pending,
-.b-Low {
-    background: #fde8c8;
-}
-
-.b-Paid,
-.b-Completed {
-    background: #cdeed6;
-}
-
-.b-Preparing {
-    background: #d6e4fb;
-}
-
-.b-Out,
-.b-Cancelled {
-    background: #f8cfcf;
-}
-
-/* ===== REPORTS ===== */
-/* ===== CHART LAYOUT ===== */
 .chart {
     display: flex;
+    min-height: 220px;
     align-items: stretch;
     justify-content: flex-start;
     gap: 14px;
-    height: 200px;
-    margin-top: 12px;
+    margin-top: 18px;
+    overflow-x: auto;
 }
 
 .col {
-    flex: 1;
-    max-width: 90px;
     display: flex;
+    min-width: 64px;
+    max-width: 100px;
+    flex: 1;
     flex-direction: column;
-    text-align: center;
+    gap: 8px;
+    color: #687180;
     font-size: 12px;
+    text-align: center;
 }
 
 .col .fill {
-    flex: 1;
     display: flex;
+    min-height: 140px;
+    flex: 1;
     align-items: flex-end;
+    border-bottom: 1px solid #dde0e7;
+    background: linear-gradient(to top, #f3f4f8, #fff);
 }
 
 .col .fill i {
     display: block;
     width: 100%;
+    min-height: 3px;
+    border-radius: 5px 5px 0 0;
     background: #8a909c;
-    border-radius: 4px 4px 0 0;
 }
 
-/*REPORT TOTALS*/
-.subtotal td,
-.subtotal th {
-    background: #f3f4f8;
-    font-weight: bold;
-}
+.subtotal td, .subtotal th { background: #f3f4f8; font-weight: 650; }
+.grand th { background: #1f2630; color: #fff; }
 
-.grand th {
-    background: #1f2630;
-    color: #fff;
+@media (max-width: 520px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .stats .card { min-height: 96px; padding: 14px; }
 }

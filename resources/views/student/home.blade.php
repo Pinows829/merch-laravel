@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'College Merchandise')
+@section('title', 'Shop')
 
 @section('content')
 <form method="get" action="{{ route('home') }}">
@@ -8,9 +8,12 @@
 
 @if ($q === '')
   <h2>Browse by college</h2>
-  <div class="grid">
+  <div class="grid college-grid">
     @foreach ($colleges as $c)
-      <a class="card btn alt" href="{{ route('college', $c) }}">{{ $c->code }}</a>
+      <a class="card btn alt college-tile" data-college="{{ $c->code }}" href="{{ route('college', $c) }}">
+        <span class="college-code">{{ $c->code }}</span>
+        <span class="college-name">{{ $c->name }}</span>
+      </a>
     @endforeach
   </div>
 @endif

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'College Merchandise')
+@section('title', 'Sign in')
 
 @section('content')
 <form class="form card" method="post" action="{{ route('login') }}">

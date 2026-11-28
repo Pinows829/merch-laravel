@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>@yield('title') | College Merchandise</title>
+  <title>@yield('title') | CTUKolek!</title>
   <link rel="stylesheet" href="{{ asset('assets/style.css') }}">
   @stack('css')
 </head>
 <body>
 <header class="bar"><div class="wrap bar-in">
-  @hasSection('back')<a href="@yield('back')">‹ Back</a>@endif
-  <strong>@yield('title')</strong>
+  @hasSection('back')<a class="back-link" href="@yield('back')">‹ Back</a>@endif
+  <a class="brand" href="{{ url('/') }}">CTUKolek!</a>
+  <span class="bar-page-title">@yield('title')</span>
   <nav>
     @auth
       @if (auth()->user()->role == 'student')
