@@ -2,6 +2,12 @@
 @section('title', 'Shop')
 
 @section('content')
+<section class="student-welcome">
+  <p class="welcome-kicker">CTUKolek! · Student Portal</p>
+  <h1>Welcome, ka-Techno <span>{{ auth()->user()->name }}</span>!</h1>
+  <p>Find something from your college to wear with pride.</p>
+</section>
+
 <form method="get" action="{{ route('home') }}">
   <input name="q" value="{{ $q }}" placeholder="Search for products...">
 </form>
