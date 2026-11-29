@@ -32,7 +32,7 @@
     @endauth
   </nav>
 </div></header>
-<main class="wrap">
+<main class="wrap {{ auth()->check() && auth()->user()->role !== 'student' ? 'admin-shell' : '' }}">
   @yield('content')
 </main>
 </body>

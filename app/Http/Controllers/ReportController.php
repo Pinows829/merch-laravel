@@ -22,20 +22,35 @@ class ReportController extends Controller
     // monthly sales chart
     public function index(Request $request)
     {
-        $data = $this->lines($request->user())
-            ->selectRaw("DATE_FORMAT(o.created_at,'%Y-%m') as ym,
-                         DATE_FORMAT(o.created_at,'%b %Y') as label,
-                         SUM(oi.quantity * oi.unit_price) as total")
-            ->groupBy('ym', 'label')
-            ->orderByDesc('ym')
-            ->limit(6)
+        $start = now()->startOfMonth()->subMonths(5);
+        $end = now()->endOfMonth();
+
+        // SUBSTR works with both the default SQLite connection and MySQL.
+        $totalsByMonth = $this->lines($request->user())
+            ->whereDate('o.created_at', '>=', $start->toDateString())
+            ->whereDate('o.created_at', '<=', $end->toDateString())
+            ->selectRaw("SUBSTR(o.created_at, 1, 7) as ym, SUM(oi.quantity * oi.unit_price) as total")
+            ->groupBy('ym')
             ->get()
-            ->reverse()      // oldest month first
-            ->values();
+            ->keyBy('ym');
 
-        $max = $data->max('total') ?: 1;      // the tallest bar is 100%
+        // Include empty months so the chart always covers the same six-month period.
+        $data = collect(range(0, 5))->map(function ($offset) use ($start, $totalsByMonth) {
+            $month = $start->copy()->addMonths($offset);
+            $total = (float) ($totalsByMonth->get($month->format('Y-m'))?->total ?? 0);
 
-        return view('admin.reports', compact('data', 'max'));
+            return (object) [
+                'label' => $month->format('M Y'),
+                'total' => $total,
+            ];
+        });
+
+        $max = max((float) $data->max('total'), 1);
+        $periodTotal = $data->sum('total');
+        $activeMonths = $data->where('total', '>', 0)->count();
+        $bestMonth = $periodTotal > 0 ? $data->sortByDesc('total')->first() : null;
+
+        return view('admin.reports', compact('data', 'max', 'periodTotal', 'activeMonths', 'bestMonth'));
     }
 
     // items at or below 15 in stock
@@ -43,7 +58,7 @@ class ReportController extends Controller
     {
         $u = $request->user();
 
-        $sizes = ProductSize::with('product')
+        $sizes = ProductSize::with('product.college')
             ->where('stock', '<=', 15)
             ->when($u->role == 'college_admin', fn ($q) =>
                 $q->whereHas('product', fn ($p) => $p->where('college_id', $u->college_id)))
@@ -56,10 +71,18 @@ class ReportController extends Controller
     // sales grouped by college, with a date filter, CSV export and print
     public function sales(Request $request)
     {
-        $request->validate(['from' => 'nullable|date', 'to' => 'nullable|date']);
+        $filters = $request->validate([
+            'from' => 'nullable|date_format:Y-m-d',
+            'to' => 'nullable|date_format:Y-m-d',
+        ]);
 
-        $from = $request->query('from', now()->startOfMonth()->toDateString());
-        $to   = $request->query('to', now()->toDateString());
+        $from = $filters['from'] ?? now()->startOfMonth()->toDateString();
+        $to   = $filters['to'] ?? now()->toDateString();
+
+        if ($from > $to) {
+            return redirect()->route('admin.reports.sales', ['from' => $from, 'to' => $to])
+                ->withErrors(['to' => 'The end date must be on or after the start date.']);
+        }
 
         $rows = $this->lines($request->user())
             ->leftJoin('colleges as c', 'c.id', '=', 'p.college_id')
