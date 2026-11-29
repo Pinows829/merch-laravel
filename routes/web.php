@@ -38,6 +38,7 @@ Route::middleware(['auth', 'role:student'])->group(function () {
     Route::get('/checkout', [OrderController::class, 'checkout'])->name('checkout');
     Route::post('/checkout', [OrderController::class, 'store']);
     Route::get('/orders', [OrderController::class, 'index'])->name('orders');
+    Route::get('/orders/{order}/invoice', [OrderController::class, 'invoice'])->name('orders.invoice');
 });
 
 // admins only (college admin and system admin)

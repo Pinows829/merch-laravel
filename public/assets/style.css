@@ -276,6 +276,31 @@ td form { margin: 0; }
 .stage-Completed { background: #2f7045; color: #fff; }
 .order-step.is-current { box-shadow: inset 0 0 0 2px currentColor; }
 
+.invoice-action { display: flex; justify-content: flex-end; margin-top: 16px; }
+.invoice-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0 auto 18px; max-width: 860px; }
+.invoice-actions p { margin: 0; }
+.invoice-sheet { max-width: 860px; margin: 0 auto; padding: 36px; }
+.invoice-header { display: flex; justify-content: space-between; gap: 24px; padding-bottom: 22px; border-bottom: 2px solid var(--ink); }
+.invoice-brand { color: var(--ink); font-size: 25px; font-weight: 800; letter-spacing: -.04em; }
+.invoice-subtitle { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.invoice-number { display: grid; gap: 4px; text-align: right; }
+.invoice-number span { color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+.invoice-number strong { font-size: 18px; }
+.invoice-details { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding-block: 24px; }
+.invoice-details h2 { margin-bottom: 10px; color: var(--muted); font-size: 12px; letter-spacing: .07em; text-transform: uppercase; }
+.invoice-details section > strong { display: block; margin-bottom: 3px; }
+.invoice-details section > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 7px; font-size: 13px; }
+.invoice-details section > div span:first-child { color: var(--muted); }
+.invoice-table-wrap { overflow-x: auto; }
+.invoice-items { min-width: 620px; margin: 0; box-shadow: none; }
+.invoice-items th, .invoice-items td { padding: 12px; }
+.invoice-items th { text-transform: uppercase; }
+.invoice-items tfoot th { border-top: 2px solid var(--ink); border-bottom: 0; background: #f3f4f8; color: var(--ink); font-size: 14px; letter-spacing: 0; text-transform: none; }
+.invoice-number-cell { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.invoice-footer { display: flex; justify-content: space-between; gap: 18px; padding-top: 20px; color: var(--muted); font-size: 11px; }
+.invoice-footer p { max-width: 570px; margin: 0; }
+.invoice-footer span { white-space: nowrap; }
+
 @media (max-width: 720px) {
     .wrap { width: min(100% - 24px, 1120px); }
     .bar-in { gap: 8px 14px; }
@@ -286,11 +311,19 @@ td form { margin: 0; }
     .card { padding: 16px; }
     table { display: block; max-width: 100%; white-space: nowrap; }
     .college-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .invoice-sheet { padding: 20px; }
+    .invoice-details { gap: 18px; }
+    .invoice-footer { flex-direction: column; }
 }
 
 @media print {
+    @page { margin: 14mm; }
     .bar, .noprint { display: none !important; }
     body { background: #fff; }
     main.wrap { width: 100%; padding: 0; }
     table, .card { box-shadow: none; }
+    .invoice-sheet { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; }
+    .invoice-table-wrap { overflow: visible; }
+    .invoice-items { display: table; min-width: 0; }
+    .invoice-items td, .invoice-items th { white-space: normal; }
 }

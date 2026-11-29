@@ -97,4 +97,14 @@ class OrderController extends Controller
 
         return view('student.orders', compact('orders'));
     }
+
+    // Generate a printable invoice for an order owned by the signed-in student.
+    public function invoice(Request $request, $order)
+    {
+        $order = Order::with(['user.college', 'items.productSize.product'])
+            ->where('user_id', $request->user()->id)
+            ->findOrFail($order);
+
+        return view('student.invoice', compact('order'));
+    }
 }

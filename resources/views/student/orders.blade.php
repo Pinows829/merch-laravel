@@ -36,6 +36,10 @@
         </span>
       @endforeach
     </div>
+
+    <div class="invoice-action">
+      <a class="btn alt" href="{{ route('orders.invoice', $o) }}" target="_blank" rel="noopener">Generate invoice</a>
+    </div>
   </div>
 @empty
   <p>No orders yet.</p>
