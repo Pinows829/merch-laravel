@@ -26,9 +26,14 @@
 
     <div><b>Total ₱{{ number_format($o->total) }}</b> · {{ $o->payment_method }}</div>
 
-    <div class="muted">
+    <div class="order-progress" aria-label="Order progress">
       @foreach ($steps as $k => $s)
-        {{ $idx !== false && $k <= $idx ? '✓' : '○' }} {{ $s }} &nbsp;
+        @php
+          $stepState = $idx === false || $k > $idx ? 'is-next' : ($k === $idx ? 'is-current' : 'is-complete');
+        @endphp
+        <span class="order-step stage-{{ preg_replace('/\W/', '', $s) }} {{ $stepState }}">
+          <span aria-hidden="true">{{ $stepState === 'is-next' ? '○' : '✓' }}</span> {{ $s }}
+        </span>
       @endforeach
     </div>
   </div>

@@ -266,6 +266,16 @@ td form { margin: 0; }
 .b-Preparing { background: #d6e4fb; }
 .b-Out, .b-Cancelled { background: #f8cfcf; }
 
+.order-progress { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.order-step { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 99px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+.order-step.is-next { opacity: .52; }
+.stage-Pending { background: #fde8c8; color: #7a4a06; }
+.stage-Paid { background: #cdeed6; color: #285d36; }
+.stage-Preparing { background: #d6e4fb; color: #24558a; }
+.stage-ReadyforPickup { background: #4169e1; color: #fff; }
+.stage-Completed { background: #2f7045; color: #fff; }
+.order-step.is-current { box-shadow: inset 0 0 0 2px currentColor; }
+
 @media (max-width: 720px) {
     .wrap { width: min(100% - 24px, 1120px); }
     .bar-in { gap: 8px 14px; }

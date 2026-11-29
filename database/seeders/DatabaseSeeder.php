@@ -41,20 +41,22 @@ class DatabaseSeeder extends Seeder
                 'role' => 'college_admin',
             ]);
 
+            $collegeSlug = strtolower($code);
             $items = [
-                ["$code Shirt",   'Shirts',      350, ['S', 'M', 'L', 'XL']],
-                ['Hoodie Jacket', 'Jackets',     850, ['S', 'M', 'L', 'XL']],
-                ['Cap',           'Accessories', 300, ['One size']],
-                ['ID Lace',       'Accessories', 100, ['One size']],
+                ["$code Shirt",   'Shirts',      350, ['S', 'M', 'L', 'XL'], "{$collegeSlug}-shirt.jpg"],
+                ['Hoodie Jacket', 'Jackets',     850, ['S', 'M', 'L', 'XL'], "{$collegeSlug}-hoodie.jpg"],
+                ['Cap',           'Accessories', 300, ['One size'], "{$collegeSlug}-cap.jpg"],
+                ['ID Lace',       'Accessories', 100, ['One size'], "{$collegeSlug}-lanyard.jpg"],
             ];
 
-            foreach ($items as [$pname, $cat, $price, $sizes]) {
+            foreach ($items as [$pname, $cat, $price, $sizes, $image]) {
                 $product = Product::create([
                     'college_id'  => $college->id,
                     'name'        => $pname,
                     'category'    => $cat,
                     'price'       => $price,
                     'description' => "Official {$college->name} merchandise.",
+                    'image'       => $image,
                 ]);
 
                 foreach ($sizes as $size) {
